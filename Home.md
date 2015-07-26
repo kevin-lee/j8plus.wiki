@@ -1,1 +1,3 @@
-Welcome to the j8plus wiki!
+
+### [[☰|Type]] Type
+0. [[Function|Function]]
