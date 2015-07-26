@@ -1,1 +1,1 @@
-0. [[Function|Function]]
+0. [[Functions|Functions]]
