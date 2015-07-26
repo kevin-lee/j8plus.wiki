@@ -68,3 +68,54 @@ System.out.println("list of not null String values: " + listOfNotNullString);
 ## `reversed()`
 `reversed()` returns a `Comparator` which imposes the reversed order of the given Comparator.
 
+* Examples
+
+ * With this simple JavaBean
+
+  ```java
+public static class Product {
+  private Long id;
+  private String name;
+  private BigDecimal price;
+
+  // remainder omitted...
+}
+```
+
+```java
+final Comparator<Integer> intCmp = Integer::compareTo;
+final Comparator<Integer> reversedIntCmp = reversed(intCmp);
+
+final List<Integer> numbers = Arrays.asList(4, 2, 5, 3, 1);
+final List<Integer> numbersInAsc = numbers.stream()
+    .sorted(intCmp)
+    .collect(toList());
+System.out.println("Number in ascending order: " + numbersInAsc);
+// result:
+// Number in ascending order: [1, 2, 3, 4, 5]
+
+final List<Integer> numbersInDsc = numbers.stream()
+    .sorted(reversedIntCmp)
+    .collect(toList());
+System.out.println("Number in descending order: " + numbersInDsc);
+// result:
+// Number in descending order: [5, 4, 3, 2, 1]
+
+final List<Product> products = Arrays.asList(product(1L, "A", new BigDecimal("30.00")), product(2L, "B", new BigDecimal("12.50")), product(3L, "C", new BigDecimal("5.45")));
+final List<Product> productsSortedByPriceInAsc = products
+    .stream()
+    .sorted(comparing(Product::getPrice))
+    .collect(toList());
+System.out.println("Products sorted by price in ascending order: " + productsSortedByPriceInAsc);
+// result:
+// Products sorted by price in ascending order: [Product{id=3, name='C', price=5.45}, Product{id=2, name='B', price=12.50}, Product{id=1, name='A', price=30.00}]
+
+final List<Product> productsSortedByPriceInDsc = products
+    .stream()
+    .sorted(reversed(comparing(Product::getPrice)))
+    .collect(toList());
+System.out.println("Products sorted by price in descending order: " + productsSortedByPriceInDsc);
+// result:
+// Products sorted by price in descending order: [Product{id=1, name='A', price=30.00}, Product{id=2, name='B', price=12.50}, Product{id=3, name='C', price=5.45}]
+```
+
