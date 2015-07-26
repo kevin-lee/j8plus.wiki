@@ -2,9 +2,9 @@
 
 **Have lots of fun with Funs!**
 
-Functions class contains methods that can be used with other functions or Stream API (or other Monads).
+Funs class contains methods that can be used with other functions or Stream API (or other Monads).
 
-To use it, just do static import of `cc.kevinlee.functional.Functions`.
+To use it, just do static import of `cc.kevinlee.functional.Funs`.
 
 ```java
 import static cc.kevinlee.functional.Funs.*;
