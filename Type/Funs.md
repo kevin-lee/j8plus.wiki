@@ -1,11 +1,13 @@
-# Functions
+# Funs (Functions)
+
+**Have lots of fun with Funs!**
 
 Functions class contains methods that can be used with other functions or Stream API (or other Monads).
 
 To use it, just do static import of `cc.kevinlee.functional.Functions`.
 
 ```java
-import static cc.kevinlee.functional.Functions.*;
+import static cc.kevinlee.functional.Funs.*;
 ```
 
 
@@ -62,4 +64,7 @@ System.out.println("list of not null String values: " + listOfNotNullString);
 ```
 [a,b,c,d]
 ```
+
+## `reversed()`
+`reversed()` returns a `Comparator` which imposes the reversed order of the given Comparator.
 
