@@ -101,7 +101,9 @@ final List<Integer> numbersInDsc =
     .collect(toList());
 System.out.println("Number in descending order: " + numbersInDsc);
 // Number in descending order: [5, 4, 3, 2, 1]
+```
 
+```java
 final List<Product> products =
   Arrays.asList(product(1L, "A", new BigDecimal("30.00")),
                 product(2L, "B", new BigDecimal("12.50")),
@@ -123,5 +125,44 @@ final List<Product> productsSortedByPriceInDsc =
 System.out.println("Products sorted by price in descending order: \n" + productsSortedByPriceInDsc);
 // Products sorted by price in descending order: 
 // [Product{id=1, name='A', price=30.00}, Product{id=2, name='B', price=12.50}, Product{id=3, name='C', price=5.45}]
+```
+
+* `.sorted(BigDecimal::compareTo.reversed())` // This results in compile-time error but, the following one doesn't.
+
+```java
+final List<BigDecimal> bigDecimalsInDsc =
+    Arrays.asList(new BigDecimal("3"), new BigDecimal("1"), new BigDecimal("2"))
+        .stream()
+        .sorted(reversed(BigDecimal::compareTo))
+        .collect(toList());
+System.out.println("bigDecimalsInDsc: " + bigDecimalsInDsc);
+// bigDecimalsInDsc: [3, 2, 1]
+```
+
+## `toStringOf`
+* `toStringOf` returns a `Function` which returns String. `toStringOf` takes a `Function` as a parameter then combines that with `String::valueOf`. So it will eventually work like
+
+```java
+// Parameter function: f
+String.valueOf(f.apply(x))
+```
+
+* Exmaples
+
+```java
+System.out.println(
+    products.stream()
+            .map(Product::getPrice)
+            .collect(joining(", ")) // compile-time error because BigDecimal is not String.
+);
+```
+
+```java
+System.out.println(
+    products.stream()
+            .map(toStringOf(Product::getPrice))
+            .collect(joining(", "))
+);
+// 30.00, 12.50, 5.45
 ```
 
