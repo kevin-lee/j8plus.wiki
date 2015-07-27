@@ -77,6 +77,13 @@ public static class Product {
   private Long id;
   private String name;
   private BigDecimal price;
+  
+  // getters and setters
+  
+  public Product price(final BigDecimal price) {
+    setPrice(price);
+    return this;
+  }
 
   // remainder omitted...
 }
@@ -166,3 +173,50 @@ System.out.println(
 // 30.00, 12.50, 5.45
 ```
 
+## `satisfying`
+
+`satisfying` takes `BiPredicate<O, T>` and an additional parameter of type `T` then returns a `Predicate<O>`. This is meant to be used with method references to simplifying filtering. It would be much clear with some examples.
+
+* Examples
+
+Where there is a list of String and you want to filter in all String values start with a certain word. If you do it like this using lambda expressions.
+
+```java
+System.out.println(
+  Arrays.asList("Hello world", "Hello Kevin", "Hi world", "Hey", "Hello")
+        .stream()
+        .filter(s -> s.startsWith("Hello"))
+        .collect(toList())
+);
+// [Hello world, Hello Kevin, Hello]
+```
+Because `startWith()` method takes a parameter, you can't use method reference.
+```java
+.filter(String::startsWith("Hello")) // You cannot pass parameters to a method reference.
+```
+
+However, if you use `satisfying()` method, you can. Just like this.
+```java
+System.out.println(
+  Arrays.asList("Hello world", "Hello Kevin", "Hi world", "Hey", "Hello")
+        .stream()
+        .filter(satisfying(String::startsWith, "Hello"))
+        .collect(toList())
+);
+// [Hello world, Hello Kevin, Hello]
+```
+
+## `applying`
+
+```java
+final List<Product> products = Arrays.asList(product(1L, "A", $("30.00")), product(2L, "B", $("12.50")), product(3L, "C", $("5.45")));
+
+final BigDecimal specialPrice = new BigDecimal("10.00");
+System.out.println(
+    products
+        .stream()
+        .map(applying(Product::price, specialPrice))
+        .collect(toList())
+);
+// [Product{id=1, name='A', price=10.00}, Product{id=2, name='B', price=10.00}, Product{id=3, name='C', price=10.00}]
+```
