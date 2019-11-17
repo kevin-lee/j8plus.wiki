@@ -4,10 +4,10 @@
 
 Funs class contains methods that can be used with other functions or Stream API (or other Monads).
 
-To use it, just do static import of `cc.kevinlee.functional.Funs`.
+To use it, just do static import of `j8plus.Funs`.
 
 ```java
-import static cc.kevinlee.functional.Funs.*;
+import static j8plus.Funs.*;
 ```
 
 
