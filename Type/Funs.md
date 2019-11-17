@@ -68,11 +68,11 @@ System.out.println("list of not null String values: " + listOfNotNullString);
 ## `reversed()`
 `reversed()` returns a `Comparator` which imposes the reversed order of the given Comparator.
 
-* Examples
+### Examples
 
- * With this simple JavaBean
+* With this simple JavaBean
 
-  ```java
+```java
 public static class Product {
   private Long id;
   private String name;
